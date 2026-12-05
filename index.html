@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER SEGURANÇA :: Portal Oficial - Tráfego de Dados (EIB)</title>
+  <style>
+    :root {
+      --bg-desktop: #008080;
+      --win-gray: #c0c0c0;
+      --win-light: #ffffff;
+      --win-dark: #808080;
+      --win-darker: #000000;
+      --win-blue: #000080;
+      --win-blue-grad: #1084d0;
+      --neon-green: #00ff41;
+      --crt-black: #0a0f0a;
+      --yellow-retro: #ffff00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-desktop);
+      background-image: 
+        radial-gradient(#005a5a 1px, transparent 1px),
+        radial-gradient(#005a5a 1px, var(--bg-desktop) 1px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      font-family: "Tahoma", "MS Sans Serif", "Verdana", sans-serif;
+      font-size: 13px;
+      color: #000;
+      padding: 12px;
+      padding-bottom: 52px;
+      min-height: 100vh;
+    }
+
+    /* Bordas 3D estilo Windows 98/2000 */
+    .win-box {
+      background: var(--win-gray);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow: inset -1px -1px 0 var(--win-dark), inset 1px 1px 0 #dfdfdf;
+      margin-bottom: 14px;
+    }
+
+    .win-inset {
+      background: #ffffff;
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-darker);
+    }
+
+    .win-titlebar {
+      background: linear-gradient(90deg, var(--win-blue), var(--win-blue-grad));
+      color: #ffffff;
+      font-weight: bold;
+      padding: 4px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 3px;
+    }
+
+    .win-ctrl-btn {
+      width: 18px;
+      height: 16px;
+      background: var(--win-gray);
+      color: #000;
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-darker);
+      border-bottom: 1px solid var(--win-darker);
+      font-size: 10px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+      user-select: none;
+    }
+
+    .retro-btn {
+      background: var(--win-gray);
+      color: #000;
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      padding: 5px 12px;
+      font-family: "Tahoma", sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .retro-btn:active, .retro-btn.active {
+      border-top: 2px solid var(--win-darker);
+      border-left: 2px solid var(--win-darker);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      background: #b0b0b0;
+      padding: 6px 11px 4px 13px;
+    }
+
+    .retro-btn.primary {
+      outline: 1px dotted #000;
+      outline-offset: -4px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Banner Superior Anos 2000 */
+    .hero-banner {
+      background: #000000;
+      color: var(--neon-green);
+      padding: 16px;
+      border-bottom: 2px solid var(--win-dark);
+      position: relative;
+      overflow: hidden;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--yellow-retro);
+      text-shadow: 2px 2px 0px #ff0000, -1px -1px 0px #0000ff;
+      letter-spacing: 2px;
+    }
+
+    .hero-sub {
+      color: #00ffff;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .blink {
+      animation: blinker 1s step-start infinite;
+    }
+
+    @keyframes blinker {
+      50% { opacity: 0; }
+    }
+
+    .marquee-bar {
+      background: #000033;
+      color: #ffff00;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      padding: 4px 0;
+      border-top: 1px solid #444;
+      border-bottom: 1px solid #444;
+    }
+
+    /* Navegação por Abas */
+    .nav-bar {
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--win-gray);
+      border-bottom: 2px solid var(--win-dark);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 14px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Layout em Colunas */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-box {
+      padding: 12px;
+      background: #f4f4f4;
+      border: 1px solid #808080;
+    }
+
+    .card-box h3 {
+      color: var(--win-blue);
+      font-size: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #808080;
+      padding-bottom: 4px;
+    }
+
+    /* Simulador de Senha & 2FA */
+    .terminal-box {
+      background: var(--crt-black);
+      color: var(--neon-green);
+      font-family: "Courier New", monospace;
+      padding: 14px;
+      border: 2px inset #555;
+    }
+
+    .retro-input {
+      background: #ffffff;
+      color: #000;
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      padding: 6px 8px;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .meter-bar {
+      height: 18px;
+      background: #222;
+      border: 1px solid #666;
+      margin: 8px 0;
+      padding: 2px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #ff0000;
+      transition: width 0.25s, background 0.25s;
+    }
+
+    /* Entrevista Estilo Chat / Messenger 2000s */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .q-btn {
+      text-align: left;
+      background: #e8eef5;
+      border: 1px solid #7f9db9;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-family: "Tahoma", sans-serif;
+      font-size: 12px;
+      color: #000080;
+      font-weight: bold;
+    }
+
+    .q-btn:hover {
+      background: #d0e0f5;
+    }
+
+    .chat-window {
+      background: #ffffff;
+      padding: 12px;
+      min-height: 190px;
+      max-height: 320px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .msg-student {
+      color: #000080;
+      margin-bottom: 8px;
+    }
+
+    .msg-tech {
+      color: #006600;
+      background: #f0fff0;
+      border-left: 3px solid #008000;
+      padding: 6px 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Timeline / Cronograma */
+    table.retro-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    table.retro-table th {
+      background: var(--win-blue);
+      color: #fff;
+      padding: 6px 8px;
+      text-align: left;
+      border: 1px solid #000;
+    }
+
+    table.retro-table td {
+      padding: 7px 8px;
+      border: 1px solid #808080;
+      vertical-align: top;
+    }
+
+    table.retro-table tr:nth-child(even) {
+      background: #eef3f8;
+    }
+
+    /* Selos 88x31 Clássicos */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: #d4d0c8;
+      border-top: 1px solid #808080;
+    }
+
+    .badge-88x31 {
+      width: 88px;
+      height: 31px;
+      border: 1px solid #000;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      font-weight: bold;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.1;
+      user-select: none;
+    }
+
+    /* Leitor de Documento Estilo Acrobat Reader 5.0 */
+    .pdf-toolbar {
+      background: var(--win-gray);
+      padding: 6px 8px;
+      border-bottom: 2px solid var(--win-dark);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pdf-workspace {
+      background: #525659;
+      padding: 18px;
+      max-height: 560px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .pdf-page {
+      background: #ffffff;
+      width: 100%;
+      max-width: 680px;
+      padding: 36px 42px;
+      box-shadow: 4px 4px 0px #1e1e1e;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #111;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .pdf-page-num {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-family: "Tahoma", sans-serif;
+      font-size: 11px;
+      color: #666;
+      background: #eee;
+      padding: 2px 6px;
+      border: 1px solid #ccc;
+    }
+
+    /* Barra de Tarefas Inferior */
+    .taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 34px;
+      background: var(--win-gray);
+      border-top: 2px solid var(--win-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px;
+      z-index: 999;
+    }
+
+    .start-btn {
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+    }
+
+    .tray-clock {
+      border-top: 1px solid var(--win-dark);
+      border-left: 1px solid var(--win-dark);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+      padding: 3px 10px;
+      font-size: 12px;
+      background: #c0c0c0;
+    }
+
+    .counter-box {
+      background: #000;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      padding: 2px 8px;
+      border: 2px inset #666;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .taskbar, .nav-bar, .pdf-toolbar, .badges-row { display: none !important; }
+      .win-box { border: none; box-shadow: none; }
+      .tab-content { display: none !important; }
+      #tab-pdf { display: block !important; }
+      .pdf-workspace { background: #fff; max-height: none; overflow: visible; padding: 0; }
+      .pdf-page { box-shadow: none; border-bottom: 1px solid #ccc; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- JANELA PRINCIPAL -->
+  <div class="win-box">
+    <div class="win-titlebar no-print">
+      <span>🛡️ CYBER SEGURANÇA - Portal Interativo [Tráfego de Dados - EIB Lajeado/RS]</span>
+      <div class="win-controls">
+        <div class="win-ctrl-btn">_</div>
+        <div class="win-ctrl-btn">□</div>
+        <div class="win-ctrl-btn">X</div>
+      </div>
+    </div>
+
+    <!-- BANNER RETRÔ -->
+    <div class="hero-banner no-print">
+      <div class="hero-grid">
+        <div>
+          <div style="font-size: 11px; color: #00ff41; margin-bottom: 4px;">
+            C:\PROJETOS\EIB\LAJEADO&gt; EXECUTAR CYBER_SEGURANCA.EXE <span class="blink">_</span>
+          </div>
+          <div class="hero-title">CYBER SEGURANÇA</div>
+          <div class="hero-sub">
+            Projeto Integrador: <strong>Tráfego de Dados &amp; Proteção Digital</strong> • E.E.E.M. Irmã Branca
+          </div>
+        </div>
+        <div style="text-align: right; font-size: 11px; color: #cccccc;">
+          <div><strong>Autores:</strong> Vicente Andres Ullmann &amp; Bernardo Samboray Goularte</div>
+          <div><strong>Orientadora:</strong> Profª. Catiele Fernanda Barkert</div>
+          <div style="margin-top: 6px;">
+            Visitantes Online: <span class="counter-box" id="visit-counter">001337</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LETREIRO MARQUEE -->
+    <div class="marquee-bar no-print">
+      <marquee scrollamount="5">
+        *** BEM-VINDO AO PORTAL CYBER SEGURANÇA *** DICA DO DIA: ATIVE A VERIFICAÇÃO EM DUAS ETAPAS (2FA) EM TODAS AS SUAS CONTAS *** NÃO CLIQUE EM LINKS DESCONHECIDOS *** PROJETO ALINHADO À COMPETÊNCIA GERAL Nº 5 DA BNCC (CULTURA DIGITAL) ***
+      </marquee>
+    </div>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <div class="nav-bar no-print">
+      <button class="retro-btn active" onclick="openTab('tab-inicio', this)">🏠 Início &amp; Projeto</button>
+      <button class="retro-btn" onclick="openTab('tab-simulador', this)">🔐 Lab de Senhas &amp; 2FA</button>
+      <button class="retro-btn" onclick="openTab('tab-entrevista', this)">💬 Entrevista Técnico TI</button>
+      <button class="retro-btn" onclick="openTab('tab-quiz', this)">🎮 Quiz Digital</button>
+      <button class="retro-btn" onclick="openTab('tab-cronograma', this)">📅 Metodologia &amp; Cronograma</button>
+      <button class="retro-btn primary" onclick="openTab('tab-pdf', this)" style="background: #d8e4f8;">📄 Ler PDF Completo (10 Págs)</button>
+    </div>
+
+    <!-- ABA 1: INÍCIO & PROJETO -->
+    <div id="tab-inicio" class="tab-content active">
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>📌 Sobre o Trabalho: Tráfego de Dados</h3>
+          <p style="margin-bottom: 10px; line-height: 1.5;">
+            A expansão das redes transformou a informação em um dos ativos mais valiosos do século XXI. Este projeto investiga a urgência do <strong>letramento digital</strong> e da proteção de dados pessoais para estudantes e cidadãos sem conhecimento técnico prévio em TI.
+          </p>
+          <p style="line-height: 1.5;">
+            <strong>Alinhamento BNCC (Competência Geral nº 5 — Cultura Digital):</strong> Compreender, utilizar e criar tecnologias digitais de forma crítica, significativa, reflexiva e ética nas diversas práticas sociais.
+          </p>
+        </div>
+
+        <div class="card-box">
+          <h3>🎯 Objetivos da Pesquisa</h3>
+          <p style="margin-bottom: 8px;"><strong>Objetivo Geral:</strong> Conscientizar pessoas sem conhecimento técnico sobre a conduta correta para proteger seus dados pessoais na internet.</p>
+          <p style="margin-bottom: 4px;"><strong>Objetivos Específicos (clique para explorar):</strong></p>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
+            <button class="retro-btn" style="justify-content: flex-start;" onclick="showObj(1)">1️⃣ Informar sobre os perigos da internet</button>
+            <button class="retro-btn" style="justify-content: flex-start;" onclick="showObj(2)">2️⃣ Explicar o "lado oculto" dos dados pessoais</button>
+            <button class="retro-btn" style="justify-content: flex-start;" onclick="showObj(3)">3️⃣ Capacitar na criação de senhas fortes e 2FA</button>
+          </div>
+          <div id="obj-detail" class="win-inset" style="padding: 8px; margin-top: 8px; font-size: 12px; background: #ffffe1;">
+            👆 Clique em um dos objetivos acima para ver o detalhamento do estudo.
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box" style="margin-top: 14px; background: #e6f0ff;">
+        <h3>💡 Por que uma simples Verificação em Duas Etapas (2FA) salva contas e empresas?</h3>
+        <p style="line-height: 1.5;">
+          Mesmo que alguém descubra sua senha através de um link falso ou vazamento, a <strong>Autenticação em Duas Etapas</strong> exige uma segunda confirmação (código no celular, aplicativo autenticador ou chave física). Esse recurso simples bloqueia a grande maioria das tentativas de acesso indevido tanto em perfis pessoais quanto em sistemas corporativos.
+        </p>
+      </div>
+    </div>
+
+    <!-- ABA 2: SIMULADOR DE SENHAS & 2FA -->
+    <div id="tab-simulador" class="tab-content">
+      <div class="grid-2">
+        <div class="terminal-box">
+          <div style="color: #ffff00; font-weight: bold; margin-bottom: 8px;">
+            [TERMINAL DE TESTE DE SEGURANÇA v2.0]
+          </div>
+          <p style="font-size: 12px; margin-bottom: 10px; color: #ccc;">
+            Digite uma senha fictícia abaixo para analisar o nível de proteção em tempo real (nenhum dado é enviado pela rede):
+          </p>
+          <input type="text" id="pwd-input" class="retro-input" placeholder="Ex: Lajeado@2026#EIB" oninput="checkPassword()" />
+          
+          <div class="meter-bar">
+            <div id="pwd-meter" class="meter-fill"></div>
+          </div>
+          <div id="pwd-status" style="font-weight: bold; margin-bottom: 10px;">Status: Aguardando entrada...</div>
+
+          <ul id="pwd-checklist" style="list-style: none; font-size: 12px; line-height: 1.6;">
+            <li>[ ] Mínimo de 10 caracteres</li>
+            <li>[ ] Letras maiúsculas e minúsculas</li>
+            <li>[ ] Números incluídos</li>
+            <li>[ ] Símbolos especiais (!@#$%)</li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <h3>🔐 Simulador de Verificação em Duas Etapas (2FA)</h3>
+          <p style="font-size: 12px; margin-bottom: 10px;">
+            Veja na prática como funciona a barreira dupla recomendada no trabalho:
+          </p>
+          <div class="win-inset" style="padding: 10px; margin-bottom: 10px;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold;">
+              <input type="checkbox" id="toggle-2fa" onchange="update2FAStatus()" />
+              Ativar Verificação em Duas Etapas (2FA) nesta conta
+            </label>
+          </div>
+
+          <button class="retro-btn primary" onclick="simulateLogin()">⚡ Simular Tentativa de Acesso com Senha Descoberta</button>
+
+          <div id="sim-result" class="win-inset" style="padding: 10px; margin-top: 10px; min-height: 85px; font-size: 12px; background: #f9f9f9;">
+            Clique no botão acima para testar o que acontece com e sem o 2FA ativado!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 3: ENTREVISTA COM TÉCNICO DE TI -->
+    <div id="tab-entrevista" class="tab-content">
+      <div class="card-box">
+        <h3>💬 Pesquisa de Campo: Entrevista com Técnico de Informática (Vale do Taquari)</h3>
+        <p style="font-size: 12px; margin-bottom: 10px;">
+          Transcrição oficial das perguntas realizadas pelos alunos durante a pesquisa de campo (base do vídeo informativo do projeto). Clique em uma pergunta para ler a resposta do especialista:
+        </p>
+
+        <div class="grid-2">
+          <div class="chat-list">
+            <button class="q-btn" onclick="askTech(1)">1. Quais são os erros mais comuns dos clientes no dia a dia?</button>
+            <button class="q-btn" onclick="askTech(2)">2. Qual o 1º procedimento se o Instagram ou e-mail for invadido?</button>
+            <button class="q-btn" onclick="askTech(3)">3. Além do antivírus, qual hábito é indispensável hoje?</button>
+            <button class="q-btn" onclick="askTech(4)">4. Como a Inteligência Artificial mudou o cenário dos golpes?</button>
+            <button class="q-btn" onclick="askTech(5)">5. Qual é o "kit básico de sobrevivência digital" recomendado?</button>
+          </div>
+
+          <div>
+            <div style="background: var(--win-blue); color: #fff; padding: 4px 8px; font-size: 11px; font-weight: bold;">
+              🟢 Técnico_TI_Lajeado - Mensagem Instantânea
+            </div>
+            <div id="chat-log" class="win-inset chat-window">
+              <div style="color: #666; font-style: italic;">
+                Selecione uma das 5 perguntas ao lado para carregar a resposta da entrevista...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 4: QUIZ INTERATIVO -->
+    <div id="tab-quiz" class="tab-content">
+      <div class="card-box">
+        <h3>🎮 Desafio: Você sabe proteger seus dados na Internet?</h3>
+        <div id="quiz-container" style="margin-top: 10px;"></div>
+      </div>
+    </div>
+
+    <!-- ABA 5: METODOLOGIA & CRONOGRAMA -->
+    <div id="tab-cronograma" class="tab-content">
+      <div class="card-box" style="margin-bottom: 12px;">
+        <h3>🔬 Metodologia Aplicada</h3>
+        <p style="line-height: 1.5; font-size: 12px;">
+          Abordagem mista combinando <strong>revisão bibliográfica e documental</strong> (indicadores brasileiros sobre privacidade e normas ABNT) e <strong>pesquisa de campo</strong> com entrevistas semiestruturadas junto a profissionais e empresas de TI do Vale do Taquari (como <em>Virtude Informática</em> e <em>OliCenter</em>).
+        </p>
+      </div>
+
+      <div class="card-box">
+        <h3>📅 Cronograma de Execução do Projeto</h3>
+        <table class="retro-table" style="margin-top: 8px;">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Período</th>
+              <th>Etapa / Atividade</th>
+              <th style="width: 22%;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>05 a 20 de Junho</strong></td>
+              <td>Coleta de dados e realização das entrevistas com empresas e profissionais de TI.</td>
+              <td>✅ Concluído</td>
+            </tr>
+            <tr>
+              <td><strong>23 a 27 de Junho</strong></td>
+              <td>Sistematização preliminar e apresentação dos dados levantados.</td>
+              <td>✅ Concluído</td>
+            </tr>
+            <tr>
+              <td><strong>01 a 15 de Agosto</strong></td>
+              <td>Desenvolvimento do primeiro protótipo da solução e avaliação prévia.</td>
+              <td>✅ Concluído</td>
+            </tr>
+            <tr>
+              <td><strong>01 a 30 de Setembro</strong></td>
+              <td>Aprimoramentos técnicos do protótipo e submissão à Banca Intermediária (14 a 18/09).</td>
+              <td>✅ Concluído</td>
+            </tr>
+            <tr>
+              <td><strong>05 a 12 de Outubro</strong></td>
+              <td>Entrega do protótipo final com os feedbacks e sugestões dos professores da banca.</td>
+              <td>✅ Concluído</td>
+            </tr>
+            <tr>
+              <td><strong>Novembro</strong></td>
+              <td>Apresentação oficial dos resultados do projeto para toda a comunidade escolar da EIB.</td>
+              <td>🏆 Apresentação Final</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ABA 6: LEITOR DO PDF COMPLETO (10 PÁGINAS) -->
+    <div id="tab-pdf" class="tab-content">
+      <div class="win-box" style="margin-bottom: 0;">
+        <div class="pdf-toolbar">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <strong>📄 Trafico_de_Dados.pdf (10 páginas)</strong>
+            <select id="page-jump" class="retro-input" style="width: auto; padding: 3px 6px; font-size: 12px;" onchange="jumpToPage(this.value)">
+              <option value="p1">Pág. 1 - Capa</option>
+              <option value="p2">Pág. 2 - Folha de Rosto</option>
+              <option value="p3">Pág. 3 - Resumo</option>
+              <option value="p4">Pág. 4 - Abstract</option>
+              <option value="p5">Pág. 5 - Sumário</option>
+              <option value="p6">Pág. 6 - Introdução</option>
+              <option value="p7">Pág. 7 - Trajetória Metodológica</option>
+              <option value="p8">Pág. 8 - Objetivos e Metodologia</option>
+              <option value="p9">Pág. 9 - Cronograma</option>
+              <option value="p10">Pág. 10 - Entrevista Técnico TI</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button class="retro-btn" onclick="changeZoom(-0.1)">🔍 -</button>
+            <button class="retro-btn" onclick="changeZoom(0.1)">🔍 +</button>
+            <button class="retro-btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+            <button class="retro-btn primary" onclick="downloadTxt()">💾 Baixar Texto (.TXT)</button>
+          </div>
+        </div>
+
+        <div class="pdf-workspace" id="pdf-workspace">
+          <!-- PÁGINA 1 -->
+          <div class="pdf-page" id="p1" style="text-align: center;">
+            <span class="pdf-page-num">Página 1 / 10</span>
+            <div style="border: 2px solid #000; display: inline-block; padding: 12px 20px; margin-top: 20px; margin-bottom: 20px; font-family: 'Comic Sans MS', cursive, sans-serif;">
+              <strong style="font-size: 20px; color: #0055aa;">EIB</strong><br/>
+              <span style="font-size: 13px;">Escola Irmã Branca</span>
+            </div>
+            <p><strong>ESCOLA ESTADUAL DE ENSINO MÉDIO IRMÃ BRANCA.</strong></p>
+            <p style="margin-top: 12px;"><strong>VICENTE ANDRES ULLMANN, BERNARDO SAMBORAY GOULARTE</strong></p>
+            <h2 style="margin: 90px 0 20px 0; font-size: 22px;">TRÁFICO DE DADOS</h2>
+            <p><strong>PROJETO INTEGRADORES</strong></p>
+            <p style="margin-top: 130px;">Lajeado, 13 de maio</p>
+          </div>
+
+          <!-- PÁGINA 2 -->
+          <div class="pdf-page" id="p2" style="text-align: center;">
+            <span class="pdf-page-num">Página 2 / 10</span>
+            <p style="margin-top: 20px;"><strong>VICENTE ANDRES ULLMANN, BERNARDO SAMBORAY GOULARTE</strong></p>
+            <h2 style="margin: 70px 0 16px 0; font-size: 22px;">TRÁFICO DE DADOS</h2>
+            <p><strong>PROJETO INTEGRADOR</strong></p>
+            <div style="text-align: justify; max-width: 340px; margin: 50px 0 50px auto; font-size: 13px;">
+              <p>Este trabalho visa conscientizar as pessoas e mostrar como seus dados deveriam estar devidamente protegidos; também revelar como uma simples verificação de duas etapas pode salvar dados de grandes empresas.</p>
+              <p style="margin-top: 14px;">Orientador (a): Catiele Fernanda Barkert.</p>
+            </div>
+            <p style="margin-top: 70px;">Lajeado, 13 de maio</p>
+          </div>
+
+          <!-- PÁGINA 3 -->
+          <div class="pdf-page" id="p3" style="text-align: justify;">
+            <span class="pdf-page-num">Página 3 / 10</span>
+            <h3 style="text-align: center; margin-bottom: 18px;">Resumo</h3>
+            <p>
+              O presente trabalho aborda a conscientização sobre o tráfego e a proteção de dados pessoais no ambiente digital, temática alinhada às competências da Base Nacional Comum Curricular (BNCC) no tocante à cultura digital e ao uso ético, seguro e responsável das tecnologias. O objetivo geral deste estudo é investigar os mecanismos de segurança cibernética e orientar os usuários sobre as melhores práticas para a salvaguarda de suas informações na internet. Para tanto, utilizou-se como metodologia a realização de pesquisas bibliográficas e acadêmicas embasadas em dados do cenário brasileiro, além da condução de entrevistas com empresas e profissionais atuantes no setor de Tecnologia da Informação e segurança de dados. Os resultados esperados buscam evidenciar a importância de medidas preventivas, como a autenticação em duas etapas e a elaboração de senhas fortes e exclusivas, na mitigação de riscos e invasões digitais. Conclui-se que a capacitação e o letramento digital dos usuários são fundamentais para promover uma navegação consciente, garantindo a privacidade dos dados pessoais e a segurança da informação na sociedade conectada.
+            </p>
+            <p style="margin-top: 18px;">
+              <strong>Palavras-chave:</strong> Proteção de Dados. Segurança Cibernética. Cultura Digital. Privacidade Virtual. Conscientização.
+            </p>
+          </div>
+
+          <!-- PÁGINA 4 -->
+          <div class="pdf-page" id="p4" style="text-align: justify;">
+            <span class="pdf-page-num">Página 4 / 10</span>
+            <h3 style="text-align: center; margin-bottom: 18px;">Abstract</h3>
+            <p>
+              This study addresses awareness regarding data traffic and personal data protection in the digital environment, aligned with the Brazilian National Common Curricular Base (BNCC) guidelines concerning digital culture and the ethical, safe, and responsible use of technologies. The main objective of this study is to investigate cybersecurity mechanisms and guide users on best practices for safeguarding their information on the internet. The methodology involved literature and academic research based on Brazilian data, as well as interviews conducted with Information Technology and data security companies and professionals. The expected results seek to highlight the importance of preventive measures-such as two-factor authentication and the creation of strong, unique passwords-in mitigating risks and digital breaches. It concludes that user training and digital literacy are essential to promote conscious navigation, ensuring personal data privacy and information security in a connected society.
+            </p>
+            <p style="margin-top: 18px;">
+              <strong>Keywords:</strong> Data Protection. Cybersecurity. Digital Culture. Virtual Privacy. Awareness.
+            </p>
+          </div>
+
+          <!-- PÁGINA 5 -->
+          <div class="pdf-page" id="p5">
+            <span class="pdf-page-num">Página 5 / 10</span>
+            <h3 style="text-align: center; margin-bottom: 24px;">SUMÁRIO</h3>
+            <p style="border-bottom: 1px dotted #000; display: flex; justify-content: space-between; margin-bottom: 12px;">
+              <span><strong>INTRODUÇÃO</strong></span><span><strong>1</strong></span>
+            </p>
+            <p style="border-bottom: 1px dotted #000; display: flex; justify-content: space-between; margin-bottom: 12px;">
+              <span><strong>OBJETIVO GERAL, ESPECÍFICO E METODOLOGIA</strong></span><span><strong>3</strong></span>
+            </p>
+            <p style="border-bottom: 1px dotted #000; display: flex; justify-content: space-between; margin-bottom: 12px;">
+              <span><strong>CRONOGRAMA</strong></span><span><strong>4</strong></span>
+            </p>
+          </div>
+
+          <!-- PÁGINA 6 -->
+          <div class="pdf-page" id="p6" style="text-align: justify;">
+            <span class="pdf-page-num">Página 6 / 10</span>
+            <p style="text-align: right; font-size: 12px;">1</p>
+            <h3 style="margin-bottom: 14px;">INTRODUÇÃO</h3>
+            <p style="text-indent: 30px; margin-bottom: 10px;">
+              A crescente digitalização das interações humanas e a expansão das redes de comunicação transformaram a informação em um dos ativos mais valiosos do século XXI. Nesse cenário, o tráfego de dados pessoais no ecossistema digital ocorre em volume sem precedentes, trazendo consigo profundos desafios relacionados à privacidade, à integridade dos dados e à segurança cibernética. O presente projeto integrador, intitulado "Tráfego de Dados", desenvolvido pelos discentes Vicente Andres Ullmann e Bernardo Samboray Goularte, sob a orientação da professora Catiele Fernanda Barkert na Escola Estadual de Ensino Médio Irmã Branca, no município de Lajeado, busca investigar a urgência do letramento digital e da proteção de informações no cotidiano da comunidade escolar e da sociedade em geral.
+            </p>
+            <p style="text-indent: 30px; margin-bottom: 10px;">
+              Em consonância com as diretrizes da Base Nacional Comum Curricular (BNCC), o trabalho alinha-se de maneira direta à Competência Geral nº 5 Cultura Digital. Esta diretriz estabelece que o estudante deve compreender, utilizar e criar tecnologias digitais de informação e comunicação de forma crítica, significativa, reflexiva e ética nas diversas práticas sociais. Sob essa ótica, a investigação parte do pressuposto de que a falta de conhecimento técnico sobre a gestão de dados vulnerabiliza os usuários frente a ameaças virtuais cada vez mais sofisticadas, como fraudes financeiras, roubo de identidade e vazamento de conteúdos confidenciais.
+            </p>
+            <p style="text-indent: 30px; margin-bottom: 10px;">
+              Nesse contexto, o objetivo geral do anteprojeto reside em conscientizar a população que não possui conhecimento técnico prévio na área de Tecnologia da Informação, demonstrando detalhadamente qual é a conduta correta para assegurar a proteção de seus dados pessoais na internet. Pretende-se desmistificar a ideia de que a segurança digital se restringe a grandes corporações ou especialistas em computação, evidenciando que a adoção de posturas preventivas e hábitos cotidianos fundamentais é capaz de resguardar significativamente o patrimônio moral e financeiro dos indivíduos.
+            </p>
+            <p style="text-indent: 30px;">
+              Para operacionalizar essa proposta, desdobram-se objetivos secundários específicos. O primeiro deles consiste em mapear e informar os usuários sobre os principais riscos e armadilhas presentes na navegação cotidiana. O segundo objetivo busca elucidar o 'lado oculto' do tratamento de dados pessoais, esclarecendo como ocorre a coleta, o armazenamento e a eventual comercialização de perfis de navegação por plataformas digitais. Por fim, o projeto visa capacitar os usuários a adotarem soluções práticas de autoproteção, tais como a criação de senhas fortes e exclusivas, bem como a implementação obrigatória da verificação em duas etapas, um recurso simples que reduz de forma expressiva o sucesso de ataques ciber estratégicos em contas pessoais e empresariais.
+            </p>
+          </div>
+
+          <!-- PÁGINA 7 -->
+          <div class="pdf-page" id="p7" style="text-align: justify;">
+            <span class="pdf-page-num">Página 7 / 10</span>
+            <p style="text-align: right; font-size: 12px;">2</p>
+            <p style="text-indent: 30px; margin-bottom: 12px;">
+              A trajetória metodológica traçada para alcançar os objetivos propostos fundamenta-se em uma abordagem mista. Inicialmente, será realizada uma revisão bibliográfica e documental embasada em pesquisas acadêmicas e dados estatísticos do contexto brasileiro sobre privacidade e violações digitais. Em seguida, a pesquisa de campo priorizará a coleta de dados primários por meio de entrevistas semiestruturadas aplicadas a profissionais e empresas do setor de TI da região do Vale do Taquari, a exemplo da Virtude Informática e da OliCenter. Na impossibilidade de atendimento por parte dessas organizações, planeja-se buscar subsídios junto aos órgãos de tecnologia do poder público municipal.
+            </p>
+            <p style="text-indent: 30px;">
+              O cronograma de execução foi desenhado de forma rigorosa e faseada. Entre os dias 5 e 20 de junho, ocorrerá a fase de coleta de dados e condução das entrevistas com os especialistas. A sistematização preliminar e a apresentação dos dados levantados serão efetuadas no período de 23 a 27 de junho. Posteriormente, no mês de agosto (de 1 a 10 de agosto), a equipe dedicar-se-á ao desenvolvimento do primeiro protótipo da solução proposta, cuja versão inicial será submetida à avaliação prévia entre os dias 11 e 15 do mesmo mês. Na sequência do cronograma, no período de 1 a 13 de setembro, o protótipo passará por aprimoramentos técnicos com base nas orientações colhidas. Entre 14 e 18 de setembro, o trabalho será submetido à apreciação de uma banca intermediária composta por docentes, momento em que serão recebidos retornos fundamentais para a lapidação final do estudo. O projeto corrigido será entregue ao final de setembro, culminando na apresentação oficial dos resultados para a comunidade escolar no mês de novembro.
+            </p>
+          </div>
+
+          <!-- PÁGINA 8 -->
+          <div class="pdf-page" id="p8" style="text-align: justify;">
+            <span class="pdf-page-num">Página 8 / 10</span>
+            <p style="text-align: right; font-size: 12px;">3</p>
+            <p style="margin-bottom: 12px;">
+              <strong>OBJETIVO GERAL:</strong> Conscientizar as pessoas que não possuem conhecimento sobre proteção de dados qual seria a forma correta de se protegerem na internet.
+            </p>
+            <p style="margin-bottom: 6px;"><strong>OBJETIVOS ESPECÍFICOS:</strong></p>
+            <ul style="margin-left: 24px; margin-bottom: 14px;">
+              <li>Informar as pessoas sobre os perigos da internet;</li>
+              <li>Explicar o lado oculto sobre a proteção de dados pessoais;</li>
+              <li>Capacitar os usuários a criarem senhas fortes e únicas.</li>
+            </ul>
+            <p style="margin-bottom: 6px;"><strong>METODOLOGIA:</strong></p>
+            <ul style="margin-left: 24px;">
+              <li style="margin-bottom: 8px;">Para alcançar os objetivos propostos, a metodologia deste trabalho consistirá na realização de entrevistas semiestruturadas com empresas do setor de Tecnologia da Informação (TI). Complementarmente, serão consultados profissionais especialistas que atuam diretamente na área de segurança de dados pessoais, visando obter uma visão prática sobre o cenário atual.</li>
+              <li>Ademais, o estudo será fundamentado em revisões e pesquisas acadêmicas rigorosas, priorizando publicações e indicadores que utilizem a realidade brasileira como principal referência. Essa triangulação entre teoria, mercado e especialistas garantirá uma análise robusta, alinhada com as normas científicas vigentes da ABNT.</li>
+            </ul>
+          </div>
+
+          <!-- PÁGINA 9 -->
+          <div class="pdf-page" id="p9" style="text-align: justify;">
+            <span class="pdf-page-num">Página 9 / 10</span>
+            <p style="text-align: right; font-size: 12px;">4</p>
+            <h3 style="margin-bottom: 14px;">CRONOGRAMA</h3>
+            <p style="margin-bottom: 10px;">
+              <strong>De 5 a 20 de Junho:</strong><br/>
+              Coleta de dados (Entrevistas com empresas e/ou profissionais da área). Sabendo que a apresentação dos dados será de 23 a 27 de Junho.
+            </p>
+            <p style="margin-bottom: 10px;">
+              <strong>De 14 a 20 de Setembro:</strong><br/>
+              Preparação do primeiro protótipo da solução do problema. A versão inicial do projeto final. Sabendo que a entrega será entre 11 a 15 de Agosto.
+            </p>
+            <p style="margin-bottom: 10px;">
+              <strong>De 20 a 30 de Setembro:</strong><br/>
+              Melhorar o protótipo do projeto, buscando deixá-lo cada vez mais perto do projeto final.
+            </p>
+            <p style="margin-bottom: 10px;">
+              <strong>• De 5 a 12 de Outubro:</strong><br/>
+              Entrega do protótipo final, com os feedbacks e sugestões dos professores incluídos após a BANCA INTERMEDIÁRIA. Assim finalizando o trabalho, deixando de ser o protótipo, e indo para a versão que será apresentada para a escola em Novembro.
+            </p>
+            <p><strong>• De 20 a 30 de Outubro:</strong> Preparação final para apresentação.</p>
+          </div>
+
+          <!-- PÁGINA 10 -->
+          <div class="pdf-page" id="p10" style="text-align: justify;">
+            <span class="pdf-page-num">Página 10 / 10</span>
+            <p style="text-align: right; font-size: 12px;">5</p>
+            <p style="margin-bottom: 10px;"><strong>Perguntas feitas para o técnico de informática:</strong></p>
+            <ol style="margin-left: 22px; margin-bottom: 14px; font-size: 13px;">
+              <li>Quais são os erros mais comuns que vocês veem os clientes cometendo no dia a dia que colocam a segurança dos dados deles em risco?</li>
+              <li>Se um cliente chega aqui dizendo que teve a conta do Instagram ou o e-mail hackeado, qual é o primeiro procedimento técnico que vocês realizam?</li>
+              <li>Além de um bom antivírus, qual ferramenta ou hábito vocês consideram indispensável hoje em dia para proteger dados pessoais?</li>
+              <li>Como a chegada da Inteligência Artificial mudou o cenário dos golpes virtuais e o roubo de dados na percepção de vocês?</li>
+              <li>Para quem está começando a se preocupar com privacidade agora, qual é o 'kit básico de sobrevivência digital' que vocês recomendam?</li>
+            </ol>
+            <p style="margin-bottom: 8px;"><strong>Respostas:</strong></p>
+            <ol style="margin-left: 22px; margin-bottom: 14px; font-size: 13px;">
+              <li>"Os maiores erros são, acessos indevidos a links, o mal uso de anti-vírus, basicamente isto, ir acessando qualquer link sem saber do que se trata."</li>
+              <li>"O primeiro procedimento é fazer a troca de todas as senhas possíveis relacionadas a essa conta, principalmente o Gmail, com o Instagram nós não mexemos muito, mas com o Gmail é isto mesmo."</li>
+              <li>"Cuidado a forma como acessa as coisas."</li>
+              <li>"Forte, por que consegue muito bem se passar por uma pessoa, com a tecnologia atual tornou-se fácil usar a voz ou o rosto de outra pessoa."</li>
+              <li>"Com toda a certeza um anti-vírus pago como Bitdefender, e também um VPN."</li>
+            </ol>
+            <p style="font-size: 12px; font-style: italic; border-top: 1px solid #ccc; padding-top: 8px;">
+              Nota: Estas respostas foram transcritas do áudio que será usado como base do vídeo informativo que estamos produzindo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SELOS RETRÔ 88x31 -->
+    <div class="badges-row no-print">
+      <div class="badge-88x31" style="background: #000080; color: #ffff00;">
+        <span>EIB</span>
+        <span>LAJEADO-RS</span>
+      </div>
+      <div class="badge-88x31" style="background: #006600; color: #ffffff;">
+        <span>2FA</span>
+        <span>ATIVADO!</span>
+      </div>
+      <div class="badge-88x31" style="background: #800000; color: #00ffff;">
+        <span>BNCC #5</span>
+        <span>CULTURA DIG.</span>
+      </div>
+      <div class="badge-88x31" style="background: #222222; color: #00ff41;">
+        <span>HTML 4.0</span>
+        <span>RETRO 2000s</span>
+      </div>
+      <div class="badge-88x31" style="background: #ff6600; color: #000000;">
+        <span>NETSCAPE</span>
+        <span>COMPATÍVEL</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BARRA DE TAREFAS INFERIOR -->
+<div class="taskbar no-print">
+  <div style="display: flex; align-items: center; gap: 6px;">
+    <button class="retro-btn start-btn" onclick="openTab('tab-inicio', document.querySelector('.nav-bar .retro-btn'))">
+      🪟 Iniciar
+    </button>
+    <span style="font-size: 11px; color: #333;">| <strong>Cyber Segurança v1.0</strong> — Projeto Integrador (Vicente &amp; Bernardo)</span>
+  </div>
+  <div class="tray-clock" id="clock">15:00</div>
+</div>
+
+<script>
+  // Relógio da Barra de Tarefas
+  function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = h + ':' + m;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // Contador retrô incremental
+  let count = parseInt(localStorage.getItem('cyber_visits') || '1337', 10) + 1;
+  localStorage.setItem('cyber_visits', count);
+  document.getElementById('visit-counter').textContent = String(count).padStart(6, '0');
+
+  // Alternar Abas
+  function openTab(tabId, btnEl) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-bar .retro-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btnEl) btnEl.classList.add('active');
+  }
+
+  // Detalhes dos Objetivos
+  const objTexts = {
+    1: "<strong>1. Informar sobre os perigos da internet:</strong> Mapear armadilhas cotidianas como links suspeitos (phishing), páginas falsas, fraudes financeiras e uso inadequado de ferramentas de proteção.",
+    2: "<strong>2. Explicar o 'lado oculto' dos dados pessoais:</strong> Mostrar como plataformas coletam, armazenam e comercializam perfis de navegação sem que o usuário perceba.",
+    3: "<strong>3. Capacitar na criação de senhas fortes e 2FA:</strong> Ensinar hábitos práticos de autoproteção, como senhas exclusivas por serviço e ativação da verificação em duas etapas."
+  };
+  function showObj(id) {
+    document.getElementById('obj-detail').innerHTML = objTexts[id];
+  }
+
+  // Simulador de Senhas
+  function checkPassword() {
+    const val = document.getElementById('pwd-input').value;
+    const hasLen = val.length >= 10;
+    const hasCase = /[a-z]/.test(val) && /[A-Z]/.test(val);
+    const hasNum = /[0-9]/.test(val);
+    const hasSym = /[^A-Za-z0-9]/.test(val);
+
+    const score = [hasLen, hasCase, hasNum, hasSym].filter(Boolean).length;
+    const meter = document.getElementById('pwd-meter');
+    const status = document.getElementById('pwd-status');
+
+    document.getElementById('pwd-checklist').innerHTML = `
+      <li>[${hasLen ? '✔' : ' '}] Mínimo de 10 caracteres</li>
+      <li>[${hasCase ? '✔' : ' '}] Letras maiúsculas e minúsculas</li>
+      <li>[${hasNum ? '✔' : ' '}] Números incluídos</li>
+      <li>[${hasSym ? '✔' : ' '}] Símbolos especiais (!@#$%)</li>
+    `;
+
+    if (!val) {
+      meter.style.width = '0%';
+      status.textContent = 'Status: Aguardando entrada...';
+      status.style.color = '#00ff41';
+    } else if (score <= 1) {
+      meter.style.width = '25%';
+      meter.style.background = '#ff2222';
+      status.textContent = 'Status: FRACA (Vulnerável a quebra rápida)';
+      status.style.color = '#ff5555';
+    } else if (score === 2) {
+      meter.style.width = '50%';
+      meter.style.background = '#ff9900';
+      status.textContent = 'Status: MÉDIA (Precisa de símbolos ou tamanho maior)';
+      status.style.color = '#ffaa00';
+    } else if (score === 3) {
+      meter.style.width = '75%';
+      meter.style.background = '#ffff00';
+      status.textContent = 'Status: BOA (Quase lá! Adicione mais um critério)';
+      status.style.color = '#ffff00';
+    } else {
+      meter.style.width = '100%';
+      meter.style.background = '#00ff41';
+      status.textContent = 'Status: EXCELENTE! Senha forte e recomendada.';
+      status.style.color = '#00ff41';
+    }
+  }
+
+  // Simulador 2FA
+  function update2FAStatus() {
+    const on = document.getElementById('toggle-2fa').checked;
+    document.getElementById('sim-result').innerHTML = on
+      ? '<span style="color:#006600;font-weight:bold;">🛡️ Proteção 2FA ATIVA!</span> Agora mesmo se alguém descobrir sua senha, precisará do código do seu dispositivo.'
+      : '<span style="color:#990000;font-weight:bold;">⚠️ Proteção 2FA DESATIVADA.</span> Sua conta depende apenas da senha.';
+  }
+
+  function simulateLogin() {
+    const on = document.getElementById('toggle-2fa').checked;
+    const box = document.getElementById('sim-result');
+    if (on) {
+      box.innerHTML = `
+        <div style="color:#006600; font-weight:bold;">✅ ACESSO INDEVIDO BLOQUEADO PELO 2FA!</div>
+        <p style="margin-top:4px;">O invasor digitou a senha correta, mas o sistema exigiu o código temporário de 6 dígitos do seu celular. Sem o código, a conta permaneceu 100% segura!</p>
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="color:#cc0000; font-weight:bold;">🚨 ALERTA: CONTA COMPROMETIDA!</div>
+        <p style="margin-top:4px;">Como o 2FA estava desligado, bastou a senha vazar para o acesso ser liberado imediatamente. Ative a caixinha acima e teste novamente!</p>
+      `;
+    }
+  }
+
+  // Entrevista Técnico TI
+  const interviewData = {
+    1: {
+      q: "1. Quais são os erros mais comuns que vocês veem os clientes cometendo no dia a dia que colocam a segurança dos dados deles em risco?",
+      a: "Os maiores erros são acessos indevidos a links, o mal uso de antivírus — basicamente isto, ir acessando qualquer link sem saber do que se trata."
+    },
+    2: {
+      q: "2. Se um cliente chega aqui dizendo que teve a conta do Instagram ou o e-mail comprometido, qual é o primeiro procedimento técnico que vocês realizam?",
+      a: "O primeiro procedimento é fazer a troca de todas as senhas possíveis relacionadas a essa conta, principalmente o Gmail. Com o Instagram nós não mexemos muito, mas com o Gmail é isto mesmo."
+    },
+    3: {
+      q: "3. Além de um bom antivírus, qual ferramenta ou hábito vocês consideram indispensável hoje em dia para proteger dados pessoais?",
+      a: "Cuidado com a forma como acessa as coisas."
+    },
+    4: {
+      q: "4. Como a chegada da Inteligência Artificial mudou o cenário dos golpes virtuais e o roubo de dados na percepção de vocês?",
+      a: "Forte, porque consegue muito bem se passar por uma pessoa. Com a tecnologia atual tornou-se fácil usar a voz ou o rosto de outra pessoa."
+    },
+    5: {
+      q: "5. Para quem está começando a se preocupar com privacidade agora, qual é o 'kit básico de sobrevivência digital' que vocês recomendam?",
+      a: "Com toda a certeza um antivírus pago como Bitdefender, e também uma VPN."
+    }
+  };
+
+  function askTech(num) {
+    const log = document.getElementById('chat-log');
+    if (log.innerHTML.includes('Selecione uma das 5 perguntas')) {
+      log.innerHTML = '';
+    }
+    const item = interviewData[num];
+    log.innerHTML += `
+      <div class="msg-student"><strong>👨‍🎓 Alunos (Vicente &amp; Bernardo):</strong> ${item.q}</div>
+      <div class="msg-tech"><strong>🛠️ Técnico de TI:</strong> "${item.a}"</div>
+    `;
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // Quiz Interativo
+  const quizQuestions = [
+    {
+      q: "1. Segundo o técnico de TI entrevistado no projeto, qual é um dos erros mais comuns dos usuários?",
+      opts: [
+        "Trocar a senha do e-mail a cada seis meses",
+        "Acessar qualquer link desconhecido sem saber do que se trata",
+        "Usar autenticação em duas etapas no celular"
+      ],
+      ans: 1
+    },
+    {
+      q: "2. Qual é o primeiro procedimento técnico recomendado caso um e-mail seja comprometido?",
+      opts: [
+        "Apagar todas as fotos do computador",
+        "Trocar todas as senhas possíveis relacionadas à conta, principalmente o Gmail",
+        "Criar uma nova conta e ignorar a antiga"
+      ],
+      ans: 1
+    },
+    {
+      q: "3. De acordo com a entrevista, como a Inteligência Artificial impactou os golpes virtuais?",
+      opts: [
+        "Tornou fácil imitar a voz ou o rosto de outra pessoa para se passar por ela",
+        "Eliminou completamente os riscos na internet",
+        "Funciona apenas em computadores antigos"
+      ],
+      ans: 0
+    },
+    {
+      q: "4. Qual 'kit básico de sobrevivência digital' foi indicado pelo especialista?",
+      opts: [
+        "Apenas navegar em aba anônima",
+        "Um bom antivírus pago (como Bitdefender) e uma VPN",
+        "Salvar todas as senhas em um bloco de notas público"
+      ],
+      ans: 1
+    }
+  ];
+
+  let currentQ = 0;
+  let scoreQ = 0;
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    if (currentQ >= quizQuestions.length) {
+      container.innerHTML = `
+        <div class="win-inset" style="padding: 14px; text-align: center; background: #e8ffe8;">
+          <h4>🏆 Resultado Final: ${scoreQ} de ${quizQuestions.length} acertos!</h4>
+          <p style="margin: 8px 0;">${scoreQ === 4 ? 'Parabéns! Você domina as boas práticas de Cultura Digital da BNCC!' : 'Muito bem! Revise a aba da entrevista e do simulador para gabaritar.'}</p>
+          <button class="retro-btn primary" onclick="resetQuiz()">🔄 Refazer Quiz</button>
+        </div>
+      `;
+      return;
+    }
+    const item = quizQuestions[currentQ];
+    container.innerHTML = `
+      <div class="win-inset" style="padding: 12px;">
+        <p style="font-weight: bold; margin-bottom: 10px;">${item.q}</p>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          ${item.opts.map((opt, idx) => `
+            <button class="retro-btn" style="justify-content: flex-start; text-align: left;" onclick="answerQuiz(${idx})">
+              ${String.fromCharCode(65 + idx)}) ${opt}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function answerQuiz(idx) {
+    if (idx === quizQuestions[currentQ].ans) scoreQ++;
+    currentQ++;
+    renderQuiz();
+  }
+
+  function resetQuiz() {
+    currentQ = 0;
+    scoreQ = 0;
+    renderQuiz();
+  }
+  renderQuiz();
+
+  // Controles do Leitor PDF
+  let currentZoom = 1;
+  function changeZoom(delta) {
+    currentZoom = Math.min(1.4, Math.max(0.7, currentZoom + delta));
+    document.querySelectorAll('.pdf-page').forEach(p => {
+      p.style.transform = `scale(${currentZoom})`;
+      p.style.transformOrigin = 'top center';
+    });
+  }
+
+  function jumpToPage(pageId) {
+    const el = document.getElementById(pageId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function downloadTxt() {
+    const pages = Array.from(document.querySelectorAll('.pdf-page')).map(p => p.innerText).join('\n\n==============================\n\n');
+    const blob = new Blob([pages], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Trafico_de_Dados_EIB.txt';
+    a.click();
+  }
+</script>
+</body>
+</html>
